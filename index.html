@@ -307,6 +307,74 @@
     background: var(--paper3);
   }
 
+  /* ── RESEARCH FILMS ── */
+  #research-films {
+    min-height: calc(100vh - 64px);
+    min-height: calc(100svh - 64px);
+    display: grid; align-content: center;
+    padding: clamp(2rem, 3.3vw, 3.25rem) clamp(1.5rem, 5vw, 5rem);
+    background: var(--paper2); border-bottom: 1px solid var(--paper3);
+    scroll-margin-top: 64px;
+  }
+  .film-layout {
+    width: 100%; max-width: 84rem; margin: 0 auto; display: grid;
+    grid-template-columns: minmax(16rem, 4fr) minmax(0, 7fr);
+    gap: clamp(2rem, 5vw, 6rem); align-items: center;
+  }
+  .film-heading {
+    font: 400 clamp(2rem, 3.1vw, 3.25rem)/1.05 'Cormorant Garamond', Georgia, serif;
+    color: var(--accent); letter-spacing: -0.035em;
+  }
+  .film-award { color: #70531b; font-size: 0.94rem; margin: 0.7rem 0 1.5rem; }
+  .film-award span { margin-right: 0.35em; }
+  .film-choices { display: grid; gap: 0.4rem; }
+  .film-choice {
+    display: block; padding: 0.7rem 1rem; text-decoration: none; color: var(--ink2);
+    border: 1px solid var(--paper3); border-left: 3px solid transparent;
+  }
+  .film-choice[aria-current="true"] { background: #fffefb; border-left-color: var(--accent2); }
+  .film-choice:hover { background: var(--paper); }
+  .film-choice-title { display: flex; align-items: baseline; justify-content: space-between; gap: 0.35rem; }
+  .film-choice strong { font-size: 1.2rem; font-weight: 500; color: var(--accent); }
+  .film-year { font: 400 0.8rem 'DM Mono', monospace; color: #565a52; white-space: nowrap; }
+  .film-topic { display: block; font-size: 0.94rem; line-height: 1.45; }
+  .film-panel { min-width: 0; scroll-margin-top: 80px; }
+  .film-panel + .film-panel { margin-top: 1rem; }
+  .film-ready .film-panel { margin-top: 0; }
+  .film-screen { width: 100%; height: auto; aspect-ratio: 16 / 9; display: block; background: #101113; }
+  .film-bar {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 1.1rem;
+    padding: 0.65rem 0; border-bottom: 1px solid #cdcec6; color: var(--accent);
+    font-size: 0.94rem; line-height: 1.4;
+  }
+  .film-bar a { color: inherit; text-underline-offset: 0.2em; }
+  .film-bar .full-film {
+    display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.45rem 0.8rem;
+    background: var(--accent); color: white; text-decoration: none; font-weight: 400;
+  }
+  .full-film::before { content: ''; border: 0.3rem solid transparent; border-left: 0.5rem solid; border-right: 0; }
+  .full-film:hover { background: var(--accent2); }
+  .preview-toggle {
+    margin-left: auto; font: inherit; cursor: pointer; color: var(--ink2);
+    padding: 0.5rem 0; background: none; border: 0; text-decoration: underline; text-underline-offset: 0.2em;
+  }
+  .film-dialog {
+    width: min(64rem, calc(100% - 2rem)); max-height: 94vh; margin: auto;
+    padding: 0; border: 0; color: #fff; background: #141915;
+  }
+  .film-dialog::backdrop { background: rgba(6, 14, 10, 0.86); }
+  .film-dialog-header { display: flex; gap: 1rem; align-items: center; justify-content: space-between; padding: 0.65rem 1rem; }
+  .film-dialog h2 { font: 400 1.5rem 'Cormorant Garamond', Georgia, serif; }
+  .film-dialog button { padding: 0.4rem 0.7rem; border: 1px solid #829084; color: white; background: transparent; font: inherit; cursor: pointer; }
+  .film-dialog video { width: 100%; max-height: 76vh; aspect-ratio: 16 / 9; display: block; background: black; }
+  .film-dialog a { color: white; }
+  .film-dialog p { padding: 1rem; }
+  .pub-item[id] { scroll-margin-top: 4.5rem; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .hero *, .hero *::before, .hero *::after { animation: none !important; }
+  }
+
   /* ── ABOUT ── */
   #about { background: var(--paper); }
   .about-grid {
@@ -641,6 +709,7 @@
     .hero-right { min-height: 50vh; }
     .hero-left { padding: 4rem 2rem; }
     .hero-stats-overlay { right: 1rem; bottom: 1.5rem; }
+    .film-layout { gap: 1.5rem; grid-template-columns: minmax(14rem, 2fr) minmax(0, 3fr); }
     .container { padding: 0 2rem; }
     .about-grid { grid-template-columns: 1fr; gap: 2rem; }
     .about-photo-wrap { max-width: 220px; }
@@ -651,10 +720,27 @@
     .works-grid { grid-template-columns: 1fr; }
     footer { flex-direction: column; gap: 1rem; text-align: center; }
   }
+  @media (max-width: 700px) {
+    #research-films { padding: 1.35rem 1.25rem; }
+    .film-layout { grid-template-columns: minmax(0, 1fr); gap: 0.8rem; }
+    .film-award { margin: 0.35rem 0 0.7rem; }
+    .film-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .film-choice { padding: 0.45rem 0.65rem; }
+    .film-choice-title { align-items: flex-start; flex-direction: column-reverse; gap: 0; }
+    .film-topic { font-size: 0.85rem; }
+    .film-bar { font-size: 0.88rem; gap: 0.5rem 0.75rem; }
+  }
   @media (max-width: 600px) {
     .mentoring-grid { grid-template-columns: 1fr; }
   }
+  @media (max-width: 360px) {
+    #research-films { padding: 1rem; }
+    .film-heading { font-size: 1.75rem; }
+    .film-award { font-size: 0.875rem; line-height: 1.4; }
+    .film-topic { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  }
 </style>
+<script src="research-films.js" defer></script>
 </head>
 <body>
 
@@ -662,6 +748,7 @@
 <nav>
   <span class="nav-logo">HUANG KAI / TUM</span>
   <ul class="nav-links">
+    <li><a href="#research-films">Films</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#publications">Publications</a></li>
     <li><a href="#works">Works</a></li>
@@ -722,6 +809,57 @@
     </div>
   </div>
 </section>
+
+<!-- RESEARCH FILMS -->
+<section id="research-films" aria-labelledby="film-heading">
+  <div class="film-layout">
+    <div>
+      <h2 id="film-heading" class="film-heading">Award-winning research</h2>
+      <p class="film-award"><span aria-hidden="true">★</span> ACM SIGSOFT Distinguished Paper Award</p>
+      <div class="film-choices" role="group" aria-label="Choose a research film">
+        <a class="film-choice" href="#film-a11y">
+          <span class="film-choice-title"><strong>A11YRepair</strong><span class="film-year">ASE 2026</span></span>
+          <span class="film-topic">Repairing web accessibility barriers</span>
+        </a>
+        <a class="film-choice" href="#film-gui">
+          <span class="film-choice-title"><strong>GUIRepair</strong><span class="film-year">ASE 2025</span></span>
+          <span class="film-topic">Fixing visual bugs with multimodal LLMs</span>
+        </a>
+      </div>
+    </div>
+    <div class="film-stage">
+      <div class="film-panel" id="film-a11y" data-title="A11YRepair">
+        <video class="film-screen" width="960" height="540" muted playsinline preload="none"
+               aria-label="A11YRepair preview" poster="video/web/A11YRepair_poster.jpg"
+               data-src="video/web/A11YRepair_preview.mp4"></video>
+        <div class="film-bar">
+          <a class="full-film" href="video/web/A11YRepair_Promo.mp4" aria-label="Watch the full A11YRepair film, 2 minutes 56 seconds">Full film · 2:56</a>
+          <a href="#paper-a11y">Paper details</a>
+          <button class="preview-toggle" type="button" hidden>Play previews</button>
+        </div>
+      </div>
+      <div class="film-panel" id="film-gui" data-title="GUIRepair">
+        <video class="film-screen" width="960" height="540" muted playsinline preload="none"
+               aria-label="GUIRepair preview" poster="video/web/GUIRepair_poster.jpg"
+               data-src="video/web/GUIRepair_preview.mp4"></video>
+        <div class="film-bar">
+          <a class="full-film" href="video/web/GUIRepair_full.mp4" aria-label="Watch the full GUIRepair film, 2 minutes 56 seconds">Full film · 2:56</a>
+          <a href="#paper-gui">Paper details</a>
+          <button class="preview-toggle" type="button" hidden>Play previews</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<dialog class="film-dialog" aria-labelledby="full-film-title">
+  <div class="film-dialog-header">
+    <h2 id="full-film-title"></h2>
+    <form method="dialog"><button type="submit" autofocus>Close</button></form>
+  </div>
+  <video controls playsinline preload="none" aria-labelledby="full-film-title"></video>
+  <p hidden>The player could not load this film. <a>Open the video file</a></p>
+</dialog>
 
 <!-- ABOUT -->
 <section id="about">
@@ -877,7 +1015,7 @@
         </div>
       </div>
 
-      <div class="pub-item">
+      <div class="pub-item" id="paper-gui">
         <span class="pub-num">[5]</span>
         <div class="pub-content">
           <p class="pub-title">Seeing is Fixing: Cross-Modal Reasoning with Multimodal LLMs for Visual Software Issue Repair</p>
@@ -904,7 +1042,7 @@
         </div>
       </div>
 
-      <div class="pub-item">
+      <div class="pub-item" id="paper-a11y">
         <span class="pub-num">[7]</span>
         <div class="pub-content">
           <p class="pub-title"><a href="https://arxiv.org/abs/2606.21926" target="_blank">A11YRepair: Bridging Web Accessibility Barriers via Knowledge-Enhanced Divide-and-Conquer Repair</a></p>
