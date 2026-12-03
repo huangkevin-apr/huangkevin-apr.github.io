@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Huang Kai | PhD at TUM</title>
 <meta name="description" content="Huang Kai is a PhD researcher at Technical University of Munich (TUM), working on large language models for automated program repair, multimodal software engineering, and web accessibility repair.">
-<meta name="keywords" content="Huang Kai, TUM, Technical University of Munich, LLM4APR, automated program repair, multimodal software engineering, web accessibility, A11YRepair, GUIRepair">
+<meta name="keywords" content="Huang Kai, TUM, Technical University of Munich, LLM4APR, automated program repair, multimodal software engineering, web accessibility, A11YRepair, GUIRepair, DualView, agentic issue resolution">
 <meta name="author" content="Huang Kai">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231a472a'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='16' fill='%23fff' text-anchor='middle'%3EHK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -65,6 +65,60 @@
     transition: color 0.2s;
   }
   .nav-links a:hover { color: var(--accent); }
+  nav, .nav-logo, .nav-links a { transition: background 0.4s, border-color 0.4s, color 0.3s; }
+  .nav-logo { text-decoration: none; }
+  nav.nav-dark { background: rgba(2,3,6,0.5); border-bottom-color: rgba(255,255,255,0.07); }
+  nav.nav-dark .nav-logo { color: rgba(255,255,255,0.62); }
+  nav.nav-dark .nav-links a { color: rgba(255,255,255,0.66); }
+  nav.nav-dark .nav-links a:hover { color: #fff; }
+
+  /* ── DUALVIEW COVER ── */
+  .cover {
+    --cover-bg: #020306;
+    position: relative;
+    height: 100vh; height: 100svh; min-height: 22rem;
+    padding: 64px 0 0;
+    display: grid; grid-template-rows: minmax(0, 1fr) auto;
+    background: var(--cover-bg); color: #e9f1f4;
+    overflow: hidden;
+  }
+  .cover-stage { position: relative; min-height: 0; }
+  .cover-video {
+    width: 100%; height: 100%; display: block;
+    object-fit: contain; background: var(--cover-bg);
+  }
+  .cover-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1rem 2rem; flex-wrap: wrap;
+    padding: 1rem 4rem 1.4rem;
+    border-top: 1px solid rgba(124,198,220,0.14);
+  }
+  .cover-info { min-width: 0; }
+  .cover-kicker {
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    letter-spacing: 0.22em; text-transform: uppercase; color: #7cc6dc;
+  }
+  .cover-title {
+    font-family: 'Cormorant Garamond', serif; font-weight: 300;
+    font-size: 1.9rem; line-height: 1.15; color: #fff;
+  }
+  .cover-title em { font-style: italic; color: rgba(233,241,244,0.72); font-size: 0.62em; margin-left: 0.4em; }
+  .cover-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+  .cover-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 18px; border-radius: 2px; cursor: pointer;
+    font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 400;
+    letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none;
+    color: rgba(255,255,255,0.86); background: transparent;
+    border: 1px solid rgba(255,255,255,0.28);
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+  }
+  .cover-btn:hover { color: #fff; border-color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.06); }
+  .cover-btn:focus-visible, .film-choice:focus-visible { outline: 2px solid #7cc6dc; outline-offset: 2px; }
+  .cover-btn svg { width: 14px; height: 14px; fill: currentColor; flex-shrink: 0; }
+  .cover-btn-primary { background: #e9f6fa; color: #04131a; border-color: transparent; }
+  .cover-btn-primary:hover { background: #fff; color: #04131a; border-color: transparent; }
+  .cover-btn[hidden] { display: none; }
 
   /* ── HERO ── */
   .hero {
@@ -503,6 +557,14 @@
     border: 1px solid rgba(184,134,11,0.2);
   }
   .badge-award svg { width: 10px; height: 10px; fill: var(--gold); }
+  .pub-film {
+    font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.08em;
+    text-transform: uppercase; text-decoration: none;
+    padding: 3px 8px; border-radius: 2px;
+    color: var(--accent2); border: 1px solid rgba(45,106,79,0.3);
+    transition: background 0.2s, color 0.2s;
+  }
+  .pub-film:hover { background: var(--accent2); color: #fff; }
   .badge-cofirst {
     font-size: 11px; font-style: italic;
     color: var(--ink3);
@@ -720,7 +782,30 @@
     .works-grid { grid-template-columns: 1fr; }
     footer { flex-direction: column; gap: 1rem; text-align: center; }
   }
+  /* Portrait screens: keep the 16:9 film whole and stack the caption under it */
+  @media (max-aspect-ratio: 4/3) {
+    .cover { grid-template-rows: auto auto; align-content: center; gap: 0.5rem; }
+    .cover-video { height: auto; aspect-ratio: 16 / 9; }
+    .cover-bar { border-top: 0; padding: 0.75rem 1.25rem 0; }
+  }
+  @media (max-width: 900px) and (min-aspect-ratio: 4/3) {
+    .cover-bar { padding: 0.75rem 1.25rem 1rem; }
+  }
+  /* Short landscape screens (phones on their side): one compact row under the film */
+  @media (max-height: 520px) and (min-aspect-ratio: 4/3) {
+    .cover-bar { flex-wrap: nowrap; padding: 0.5rem 1.25rem 0.6rem; gap: 1rem; }
+    .cover-kicker { font-size: 9px; }
+    .cover-title { font-size: 1.3rem; }
+    .cover-title em { display: none; }
+    .cover-actions { flex-wrap: nowrap; gap: 0.4rem; }
+    .cover-btn { padding: 7px 10px; font-size: 10px; letter-spacing: 0.08em; white-space: nowrap; }
+  }
   @media (max-width: 700px) {
+    .cover-title { font-size: 1.6rem; }
+    .cover-title em { display: block; margin-left: 0; font-size: 0.6em; }
+    .cover-actions { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); }
+    .cover-btn { padding: 10px 8px; letter-spacing: 0.08em; justify-content: center; }
+    .cover-btn-primary { grid-column: 1 / -1; }
     #research-films { padding: 1.35rem 1.25rem; }
     .film-layout { grid-template-columns: minmax(0, 1fr); gap: 0.8rem; }
     .film-award { margin: 0.35rem 0 0.7rem; }
@@ -734,6 +819,7 @@
     .mentoring-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 360px) {
+    .cover-btn { font-size: 10px; letter-spacing: 0.04em; padding: 10px 4px; white-space: nowrap; }
     #research-films { padding: 1rem; }
     .film-heading { font-size: 1.75rem; }
     .film-award { font-size: 0.875rem; line-height: 1.4; }
@@ -741,12 +827,13 @@
   }
 </style>
 <script src="research-films.js" defer></script>
+<script src="cover-film.js" defer></script>
 </head>
 <body>
 
 <!-- NAV -->
-<nav>
-  <span class="nav-logo">HUANG KAI / TUM</span>
+<nav class="nav-dark">
+  <a class="nav-logo" href="#home">HUANG KAI / TUM</a>
   <ul class="nav-links">
     <li><a href="#research-films">Films</a></li>
     <li><a href="#about">About</a></li>
@@ -759,8 +846,33 @@
   </ul>
 </nav>
 
+<!-- DUALVIEW COVER: the first screen plays the newest research film -->
+<section id="dualview" class="cover" aria-label="DualView research film">
+  <div class="cover-stage">
+    <video class="cover-video" width="1920" height="1080" muted playsinline preload="none"
+           poster="video/web/DualView_poster.jpg"
+           data-src-hd="video/web/DualView_1080p.mp4" data-src-sd="video/web/DualView_720p.mp4"
+           aria-label="DualView research film"></video>
+  </div>
+  <div class="cover-bar">
+    <div class="cover-info">
+      <p class="cover-kicker">New research · 2026</p>
+      <p class="cover-title">DualView <em>Dual-modal structural reasoning for agentic issue resolution</em></p>
+    </div>
+    <div class="cover-actions">
+      <button class="cover-btn cover-btn-primary cover-sound" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.47 4.47 0 0 0 2.5-4zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06A9 9 0 0 0 14 3.23z"/></svg>
+        <span>Watch with sound</span>
+      </button>
+      <button class="cover-btn cover-pause" type="button" hidden>Pause</button>
+      <a class="cover-btn" href="https://arxiv.org/abs/2607.01929" target="_blank" rel="noopener">Paper ↗</a>
+      <a class="cover-btn" href="#home">Homepage ↓</a>
+    </div>
+  </div>
+</section>
+
 <!-- HERO -->
-<section class="hero">
+<section class="hero" id="home">
   <!-- Animated BG -->
   <div class="hero-bg">
     <div class="hero-bg-circle"></div>
@@ -1026,6 +1138,7 @@
               <svg viewBox="0 0 10 10"><polygon points="5,1 6.2,3.8 9.5,4 7.2,6.3 8,9.5 5,7.8 2,9.5 2.8,6.3 0.5,4 3.8,3.8"/></svg>
               ACM SIGSOFT Distinguished Paper Award
             </span>
+            <a class="pub-film" href="#film-gui">▶ Film</a>
           </div>
         </div>
       </div>
@@ -1053,11 +1166,12 @@
               <svg viewBox="0 0 10 10"><polygon points="5,1 6.2,3.8 9.5,4 7.2,6.3 8,9.5 5,7.8 2,9.5 2.8,6.3 0.5,4 3.8,3.8"/></svg>
               ACM SIGSOFT Distinguished Paper Award
             </span>
+            <a class="pub-film" href="#film-a11y">▶ Film</a>
           </div>
         </div>
       </div>
 
-      <div class="pub-item">
+      <div class="pub-item" id="paper-dualview">
         <span class="pub-num">[8]</span>
         <div class="pub-content">
           <p class="pub-title"><a href="https://arxiv.org/abs/2607.01929" target="_blank">Beyond Textual Repository Exploration: Dual-Modal Structural Reasoning for Agentic Issue Resolution</a></p>
@@ -1065,6 +1179,7 @@
           <div class="pub-venue">
             <span class="venue-tag">arXiv 2026</span>
             <span class="badge-cofirst">‡Corresponding Author</span>
+            <a class="pub-film" href="#dualview">▶ Film</a>
           </div>
         </div>
       </div>

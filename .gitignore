@@ -1,0 +1,3 @@
+# Original promo-film masters are too large for GitHub (100 MB per file);
+# only the web encodes in video/web/ are published.
+video/*.mp4
